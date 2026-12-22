@@ -47,7 +47,7 @@ code{background:#eef1f5;padding:2px 5px;border-radius:4px}
 
 <h2>2. Introduction / Problem Statement</h2>
 <p>FlyRank builds and manages website content and monitors how that content performs in organic search. One ongoing challenge is that content can gradually lose search visibility: rankings may slip, impressions may change, and clicks may decline without teams noticing immediately.</p>
-<p>For a platform managing large amounts of content, manually investigating every page is difficult. The practical question is not simply whether a page's performance has changed, but **which pages should a human reviewer investigate first?** Prioritizing the right pages could help teams direct their attention toward potentially important changes in search performance.</p>
+<p>For a platform managing large amounts of content, manually investigating every page is difficult. The practical question is not simply whether a page's performance has changed, but <strong>which pages should a human reviewer investigate first?</strong> Prioritizing the right pages could help teams direct their attention toward potentially important changes in search performance.</p>
 <p>FlyRank already uses rule-based product signals, such as health scores and attention flags, to highlight content for review. This study explores a related machine learning question: can historical search and analytics measurements provide useful additional signals for identifying short-term search-click declines across different clients?</p>
 <p>To investigate this, March 2026 performance measurements were used to construct features, while April 2026 average daily Google Search Console clicks defined the outcome. A Logistic Regression model was evaluated using Leave-One-Client-Out validation to test whether patterns learned from other clients could provide useful ranking information for an unseen client.</p>
 <p>The intended use is exploratory decision support for human investigation. This experiment does not compare the model directly against FlyRank's production flags, prove that a declining page needs refreshing, or establish that a content refresh will improve search performance.</p>
@@ -164,7 +164,9 @@ The target represents a change in observed search clicks. It does not establish 
 <tr><td>Balanced accuracy</td><td>47.88%</td><td>50.00%</td></tr>
 </table>
 <p>The model did not outperform the majority-class baseline on either classification metric. This result indicates that the current feature set did not provide sufficient evidence for reliable binary classification under the client-held-out validation design.</p>
-
+<h3>Secondary pooled out-of-fold ranking metrics</h3>
+<p>Across all 3,609 out-of-fold predictions, pooled ROC-AUC was 0.4404 and pooled Average Precision was 0.5824, compared with an overall positive-class prevalence of 0.6229. These pooled results do not indicate strong overall ranking performance. They are reported as secondary descriptive metrics because predictions come from 19 separately fitted Leave-One-Client-Out models, and scores from different client folds may not be directly comparable. The client-level macro results reported below provide a complementary view of performance across individual clients.</p>
+  
 <h3>5.3 Client-level ranking performance</h3>
 <p>ROC-AUC and Average Precision were evaluated separately for held-out clients containing both target classes. Across 13 eligible clients:</p>
 <ul>
