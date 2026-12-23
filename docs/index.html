@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,7 +44,6 @@ code{background:#eef1f5;padding:2px 5px;border-radius:4px}
 
 <h2>1. Abstract</h2>
 <p>FlyRank works with the ongoing challenge of identifying website content that may be losing organic search performance and deciding which pages deserve human investigation first. This study examined whether March 2026 search and analytics signals could help identify client-content pairs experiencing a decline in average daily Google Search Console clicks during April 2026, using five features and Logistic Regression evaluated through Leave-One-Client-Out cross-validation across 19 clients and 3,609 pairs. The model achieved 54.70% accuracy and 47.88% balanced accuracy, both below the majority-class baseline. Among seven clients with at least 20 held-out observations, mean ROC-AUC was 0.5527 and six clients exceeded their individual Average Precision prevalence baselines. The findings suggest modest and variable ranking signals that may support further human investigation, but do not establish reliable automated prioritization or the effectiveness of content refreshes.</p>
-
 
 <h2>2. Introduction / Problem Statement</h2>
 <p>FlyRank builds and manages website content and monitors how that content performs in organic search. One ongoing challenge is that content can gradually lose search visibility: rankings may slip, impressions may change, and clicks may decline without teams noticing immediately.</p>
@@ -153,7 +153,7 @@ The target represents a change in observed search clicks. It does not establish 
 <ul><li>2,248 (62.3%) were labelled as declining.</li><li>1,361 (37.7%) were labelled as non-declining.</li></ul>
 <p>The target distribution indicates that declining observations formed the majority class.</p>
 <figure>
-<img src="../work/figures/target_distribution.png" alt="Distribution of content performance outcomes">
+<img src="https://raw.githubusercontent.com/A1704/flyrank-ml-internship/main/work/figures/target_distribution.png" alt="Distribution of content performance outcomes">
 <figcaption>Figure 1. Distribution of the 3,609 eligible client-content observations. 62.3% were labelled as declining and 37.7% as non-declining.</figcaption>
 </figure>
 
@@ -188,11 +188,11 @@ The target represents a change in observed search clicks. It does not establish 
 <tr><td>Clients above AP baseline</td><td>6 of 7</td></tr>
 </table>
 <figure>
-<img src="../work/figures/client_level_roc_auc.png" alt="Client-level ROC-AUC">
+<img src="https://raw.githubusercontent.com/A1704/flyrank-ml-internship/main/work/figures/client_level_roc_auc.png" alt="Client-level ROC-AUC">
 <figcaption>Figure 2. ROC-AUC for seven held-out clients with at least 20 observations. The dashed line represents chance-level discrimination (0.50).</figcaption>
 </figure>
 <figure>
-<img src="../work/figures/client_level_average_precision.png" alt="Average Precision versus prevalence baseline">
+<img src="https://raw.githubusercontent.com/A1704/flyrank-ml-internship/main/work/figures/client_level_average_precision.png" alt="Average Precision versus prevalence baseline">
 <figcaption>Figure 3. Model Average Precision compared with each client's prevalence baseline. The model exceeded the baseline for six of the seven clients.</figcaption>
 </figure>
 <p>The subgroup showed modest ranking performance. However, the largest client, containing 2,184 observations, had an ROC-AUC of 0.4780 and an AP below its prevalence baseline. The results therefore varied across clients and do not establish consistent predictive performance.</p>
